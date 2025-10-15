@@ -119,6 +119,7 @@ strong
 .feed-image
   height 25px
 
+/*
 .header a:not(:first-child):not(:last-child)
   margin-left 20px
   margin-right 18px
@@ -146,7 +147,51 @@ strong
   -webkit-animation-delay 1.0s
   -moz-animation-delay 1.0s
   animation-delay 1.0s
+*/
 
+/* Header 样式 */
+.header
+  display flex
+  align-items center
+  justify-content space-between   // ✅ 左右两边对齐
+  padding 12px 24px
+  background-color #1e1e1e
+  color #f5f5f5
+
+  /* 左侧部分：IP 图标 + 网站名 */
+  .header-left
+    display flex !important
+    align-items center !important
+    justify-content space-between !important
+    gap 12px   // 控制图标与文字间距
+    .ip-icon
+      width 28px
+      height 28px
+      vertical-align middle
+      opacity 0.9
+      transition all 0.3s ease
+      &:hover
+        opacity 1
+        transform scale(1.05)
+    .site-name
+      font-size 20px
+      font-weight 700
+      color #ffffff
+      text-decoration none
+      letter-spacing 0.5px
+      &:hover
+        color #82aaff
+
+  /* 右侧 GitHub 图标 */
+  .header-right
+    .github-link
+      display inline-block
+      img.github-image
+        @extends $fade-in
+        height 35px
+        transition all 0.2s ease
+        &:hover
+          transform scale(1.1)
 
 table
   border 1px solid #e7e7e7
@@ -158,3 +203,16 @@ table th,
 table td
   border 1px solid #e7e7e7
   padding 0 10px
+
+
+.post-navigation
+  display: flex
+  justify-content: space-between
+  margin-top: 40px
+
+.prev-post, .next-post
+  color: #007acc
+  text-decoration: none
+
+.prev-post:hover, .next-post:hover
+  text-decoration: underline

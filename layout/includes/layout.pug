@@ -1,13 +1,18 @@
 
-- var pageTitle = page.title || config.subtitle || ''
+- var pageTitle = 'HULU' + (page.title ? ' | ' + page.title : '')
 
 doctype html
 html(lang=config.language)
   head
     meta(charset='UTF-8')
     title= pageTitle
+    //- link(rel='stylesheet', href='/css/normalize.css')
+    //- <link rel="stylesheet" href="/css/heti.min.css">
     link(rel='stylesheet', href='/css/normalize.css')
-    <link rel="stylesheet" href="/css/heti.min.css">
+    link(rel='stylesheet', href='/css/heti.min.css')
+    //-  由 dark.styl 编译
+    link(rel='stylesheet', href='/css/dark.css')  
+    link(rel="icon", href=config.root + 'images/favicon.ico')
 
     if theme.stylesheets !== undefined && theme.stylesheets.length > 0
       each url in theme.stylesheets
@@ -15,12 +20,23 @@ html(lang=config.language)
     link(rel="icon", href=config.root + 'images/favicon.ico')
   body
     div.header
-      a.github-link(href=theme.github)
-        img.github-image(src=config.root + 'images/Aquicon-Github-small.png')
-      a.email-link(href='mailto:' + theme.email)
-        img.email-image(src=config.root + 'images/email-small.png')
-      a.subscribe-link(href="/atom.xml")
-        img.subscribe-image(src=config.root + 'images/subscribe-small.png')
+      div.header-left
+        img.ip-icon(src=config.root + 'images/favicon.ico', alt='IP Icon')
+        a.site-name(href="/") HULU
+      div.header-right
+        a.github-link(href=theme.github)
+          img.github-image(src=config.root + 'images/Aquicon-Github-small.png')
+      //- // 个人 IP 图标
+      //- img.ip-icon(src=config.root + 'images/favicon.ico', alt='IP', title='我的IP')
+      //- // 网站名字
+      //- a.site-name(href="/") HULU
+      //- // GitHub 图标
+      //- a.github-link(href=theme.github)
+      //-   img.github-image(src=config.root + 'images/Aquicon-Github-small.png')
+      //- a.email-link(href='mailto:' + theme.email)
+      //-   img.email-image(src=config.root + 'images/email-small.png')
+      //- a.subscribe-link(href="/atom.xml")
+      //-   img.subscribe-image(src=config.root + 'images/subscribe-small.png')
     div.content
       block content
     div.footer

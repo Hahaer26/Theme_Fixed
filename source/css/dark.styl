@@ -1,0 +1,136 @@
+/* dark.styl - 合并全局 + 代码高亮深色模式 */
+@media (prefers-color-scheme: dark)
+  /* 页面主体 */
+  body
+    background-color #121212
+    color #f5f5f5 !important
+
+  /* header & footer */
+  .header, .footer
+    background-color #1e1e1e
+    color #f5f5f5 !important
+
+  
+
+    /* 代码块 / inline code / highlight 内的链接 */
+  a,
+  code a,
+  pre code a,
+  .highlight code a,
+  blockquote a,
+  li a,
+  ol a,
+  ul a
+    color #82aaff !important
+    text-decoration underline !important
+    
+  a:hover,
+  code a:hover,
+  pre code a:hover,
+  .highlight code a:hover,
+  blockquote a:hover,
+  li a:hover,
+  ol a:hover,
+  ul a:hover
+    color #a0cfff !important
+
+    /* 标题字体 */
+  h1, h2, h3, h4, h5, h6
+    color #ffffff !important
+  .heti h1, .heti h2, .heti h3, .heti h4, .heti h5, .heti h6
+    color #ffffff !important
+
+  /* 正文文字 */
+  p, .heti p, .content
+    color #f5f5f5 !important
+
+  /* 内容区 / 列表项 */
+  .content, .archive-item, .post-item
+    background-color transparent
+
+  /* 分割线 */
+  hr
+    background-color #404040
+
+  /* blockquote */
+  blockquote
+    background-color rgba(255,255,255,0.05)
+    border-left 4px solid #555555
+    color #e0e0e0 !important
+    padding 12px 16px
+    margin 12px 0
+
+    /* 列表标号 */
+  li::marker
+    color #f5f5f5 !important
+
+  /* 有序列表 ol 默认数字颜色 */
+  ol
+    color #f5f5f5 !important
+  ul
+    color #f5f5f5 !important
+
+  /* 表格 */
+  table
+    border-color #404040
+  th, td
+    border-color #404040
+
+  /* mark */
+  mark
+    background-color rgba(77, 74, 0, 0.88)
+    color #fff
+
+  /* 上标下标 target */
+  sup:target, sup a:target
+    background-color #3a6188
+
+  /* 表单 */
+  input, textarea, select, button
+    background-color #1e1e1e
+    color #e0e0e0
+    border-color #404040
+
+  /* 滚动条 */
+  ::-webkit-scrollbar
+    width 8px
+    height 8px
+  ::-webkit-scrollbar-thumb
+    background-color #555555
+    border-radius 4px
+  ::-webkit-scrollbar-track
+    background-color #121212
+
+  /* 代码块 & inline code */
+  pre, code, .highlight
+    background-color #1e1e1e !important
+    color #e0e0e0 !important
+    border-radius 4px
+    overflow-x auto
+  pre
+    padding 12px
+  code
+    padding 2px 4px
+  .highlight .gutter pre
+    color #888888 !important
+  .highlight .line
+    background-color transparent !important
+
+  /* 语法高亮 */
+  .comment
+    color #6a9955 !important
+  .keyword
+    color #569cd6 !important
+  .string
+    color #d69d85 !important
+  .function
+    color #dcdcaa !important
+  .number
+    color #b5cea8 !important
+    
+  .header .site-name
+    color #ffffff !important
+    text-decoration none !important
+    &:hover
+      color #82aaff !important
+      text-decoration none !important

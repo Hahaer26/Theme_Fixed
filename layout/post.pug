@@ -3,9 +3,12 @@ extends includes/layout
 
 block content
   .post-item
+  a.back-home(href=config.root) ← Home
   h2.post-title-wrapper
       p.post-title=page.title
-  if page.date && page.source !== 'about/index.md'
-      div.post-date
-        time(datetime=page.date.toJSON())=date(page.date, date_format)
   .post-content!= page.content
+  .post-navigation
+      if page.prev
+        a.prev-post(href=url_for(page.prev.path)) ← #{page.prev.title}
+      if page.next
+        a.next-post(href=url_for(page.next.path)) #{page.next.title} →
